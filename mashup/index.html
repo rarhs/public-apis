@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Mashup Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>API Mashup Generator</h1>
+      <p>Randomly pair two free APIs and get a creative app idea</p>
+    </header>
+
+    <div class="filters">
+      <select id="filter-category">
+        <option value="">All Categories</option>
+      </select>
+      <select id="filter-auth">
+        <option value="">Any Auth</option>
+        <option value="No">No Auth</option>
+        <option value="apiKey">API Key</option>
+        <option value="OAuth">OAuth</option>
+        <option value="X-Mashape-Key">X-Mashape-Key</option>
+        <option value="User-Agent">User-Agent</option>
+      </select>
+      <select id="filter-cors">
+        <option value="">Any CORS</option>
+        <option value="Yes">CORS Yes</option>
+        <option value="No">CORS No</option>
+        <option value="Unknown">CORS Unknown</option>
+      </select>
+    </div>
+
+    <div class="shuffle-wrap">
+      <button class="shuffle-btn" id="shuffle-btn">Shuffle!</button>
+    </div>
+
+    <div id="mashup-display" class="mashup-display">
+      <div class="message" id="loading-msg">Loading APIs...</div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <script src="mashup-templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
