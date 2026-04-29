@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderBrief — Travel Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#0ea5e9',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Skeleton pulse for loading states */
+    .skeleton {
+      background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    .dark .skeleton {
+      background: linear-gradient(90deg, #334155 25%, #475569 50%, #334155 75%);
+      background-size: 200% 100%;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .skeleton {
+        background: linear-gradient(90deg, #334155 25%, #475569 50%, #334155 75%);
+        background-size: 200% 100%;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Header -->
+  <header class="bg-sky-600 dark:bg-sky-800 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-5 flex items-center gap-3">
+      <span class="text-3xl" role="img" aria-label="Globe">🌍</span>
+      <div>
+        <h1 class="text-2xl font-bold text-white">WanderBrief</h1>
+        <p class="text-sky-200 text-sm">Instant travel intel for any country or city</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search -->
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <form id="search-form" role="search" class="flex gap-2 mb-8">
+      <label for="search-input" class="sr-only">Search for a country or city</label>
+      <input
+        id="search-input"
+        type="search"
+        autocomplete="off"
+        placeholder="Type a country or city…"
+        class="flex-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-3 text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder-slate-400 dark:placeholder-slate-500"
+        aria-label="Search for a country or city"
+      />
+      <button
+        type="submit"
+        class="bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white font-semibold px-5 py-3 rounded-xl shadow-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-sky-500"
+      >
+        Search
+      </button>
+    </form>
+
+    <!-- Error / status banner -->
+    <div
+      id="status-banner"
+      role="alert"
+      aria-live="polite"
+      class="hidden mb-6 rounded-xl border px-4 py-3 text-sm"
+    ></div>
+
+    <!-- Results grid -->
+    <div id="results-panel" class="grid gap-6 grid-cols-1 md:grid-cols-2">
+      <!-- Cards are injected here by JS modules -->
+    </div>
+  </main>
+
+  <footer class="mt-16 pb-6 text-center text-slate-400 dark:text-slate-600 text-xs">
+    Powered by free public APIs — no keys required.
+  </footer>
+
+  <!-- Entry point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
