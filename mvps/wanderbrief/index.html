@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderBrief — Travel Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#3b82f6',
+          }
+        }
+      }
+    };
+    // Auto dark/light based on system preference
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-gray-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl" aria-hidden="true">✈️</span>
+        <h1 class="text-xl font-bold text-blue-600 dark:text-blue-400">WanderBrief</h1>
+      </div>
+      <button
+        id="theme-toggle"
+        aria-label="Toggle light/dark mode"
+        class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-lg"
+      >🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero / Search -->
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-bold mb-2">Your travel briefing, instantly.</h2>
+      <p class="text-gray-500 dark:text-gray-400">Type a country or city to get weather, currency, holidays &amp; more.</p>
+    </div>
+
+    <form id="search-form" role="search" class="flex gap-2 max-w-xl mx-auto mb-10">
+      <label for="search-input" class="sr-only">Search country or city</label>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="e.g. Japan, France, Brazil…"
+        autocomplete="off"
+        class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+      />
+      <button
+        type="submit"
+        class="rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-6 py-3 font-semibold transition-colors"
+      >Search</button>
+    </form>
+
+    <!-- Hero image banner (populated by js/sources/hero.js in a later run) -->
+    <div id="hero-banner" class="hidden mb-8 rounded-2xl overflow-hidden relative h-48 bg-gray-200 dark:bg-gray-700">
+      <img id="hero-img" src="" alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+        <span id="hero-label" class="text-white text-2xl font-bold drop-shadow"></span>
+      </div>
+    </div>
+
+    <!-- Results grid -->
+    <div id="results" class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- Error / empty state -->
+    <div id="error-state" class="hidden text-center py-16">
+      <span class="text-5xl" aria-hidden="true">🌍</span>
+      <p id="error-msg" class="mt-4 text-lg text-gray-600 dark:text-gray-400"></p>
+    </div>
+
+    <!-- Loading spinner -->
+    <div id="loading" class="hidden text-center py-16">
+      <svg class="animate-spin mx-auto h-10 w-10 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-label="Loading">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+      </svg>
+      <p class="mt-3 text-gray-500 dark:text-gray-400">Fetching your briefing…</p>
+    </div>
+  </main>
+
+  <footer class="mt-16 border-t border-gray-200 dark:border-gray-700 py-6 text-center text-sm text-gray-400">
+    Powered by free, open APIs &mdash; no keys required. &copy; WanderBrief
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
