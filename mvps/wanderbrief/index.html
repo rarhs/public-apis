@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderBrief — Travel Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#3b82f6',
+          }
+        }
+      }
+    };
+    // Auto dark/light based on system preference
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      document.documentElement.classList.remove('dark');
+    }
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      document.documentElement.classList.toggle('dark', e.matches);
+    });
+  </script>
+</head>
+<body class="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-gray-800 shadow-sm py-5 px-4">
+    <div class="max-w-4xl mx-auto flex items-center gap-3">
+      <span class="text-3xl" aria-hidden="true">🌍</span>
+      <h1 class="text-2xl font-bold tracking-tight">WanderBrief</h1>
+      <span class="text-sm text-gray-500 dark:text-gray-400 mt-1">Travel dashboard powered by free APIs</span>
+    </div>
+  </header>
+
+  <!-- Search -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <form id="search-form" role="search" aria-label="Search for a country or city">
+      <div class="flex gap-2">
+        <label for="search-input" class="sr-only">Country or city name</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Type a country or city…"
+          autocomplete="off"
+          class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400 dark:placeholder-gray-500 shadow-sm"
+          aria-label="Country or city"
+        />
+        <button
+          type="submit"
+          class="bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors duration-150"
+        >
+          Search
+        </button>
+      </div>
+    </form>
+
+    <!-- Status / error message -->
+    <div id="status-msg" role="status" aria-live="polite" class="mt-4 hidden text-center text-gray-500 dark:text-gray-400"></div>
+
+    <!-- Loading spinner -->
+    <div id="loading" class="hidden mt-10 flex justify-center" aria-label="Loading…">
+      <svg class="animate-spin h-8 w-8 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+      </svg>
+    </div>
+
+    <!-- Results panel -->
+    <section id="results" class="mt-6 grid gap-4" aria-label="Results" aria-live="polite"></section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
