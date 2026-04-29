@@ -28,11 +28,11 @@ You are the scheduled agent. Each run:
 ## Tasks
 
 ### Run 1 — Project scaffold + Country lookup
-- [ ] Create `index.html` with: search input ("type a country or city"), results panel, basic Tailwind layout, dark/light auto.
-- [ ] Create `js/app.js` (entry point, dispatches to source modules).
-- [ ] Create `js/sources/restcountries.js`: fetch from `https://restcountries.com/v3.1/name/{query}` and render a "Country Card": flag, capital, population, region, languages, currencies.
-- [ ] Handle errors (no match, network failure) gracefully with a friendly message.
-- [ ] Commit: `feat: scaffold app with REST Countries lookup`.
+- [x] Create `index.html` with: search input ("type a country or city"), results panel, basic Tailwind layout, dark/light auto.
+- [x] Create `js/app.js` (entry point, dispatches to source modules).
+- [x] Create `js/sources/restcountries.js`: fetch from `https://restcountries.com/v3.1/name/{query}` and render a "Country Card": flag, capital, population, region, languages, currencies.
+- [x] Handle errors (no match, network failure) gracefully with a friendly message.
+- [x] Commit: `feat: scaffold app with REST Countries lookup`.
 
 ### Run 2 — Currency exchange rates
 - [ ] Create `js/sources/frankfurter.js`: fetch from `https://api.frankfurter.app/latest?from=USD&to={LOCAL}` for the country's currency.
