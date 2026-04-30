@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderBrief — Your Travel Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .card-enter {
+      animation: cardEnter 0.3s ease-out both;
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .spinner {
+      border: 3px solid rgba(99,102,241,0.2);
+      border-top-color: rgb(99,102,241);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans transition-colors">
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center gap-3">
+      <span class="text-2xl" role="img" aria-label="Globe">🌍</span>
+      <h1 class="text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400">WanderBrief</h1>
+      <span class="text-sm text-gray-400 hidden sm:inline">— your instant travel dashboard</span>
+    </div>
+  </header>
+
+  <!-- Search section -->
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <section aria-label="Country search" class="mb-10 text-center">
+      <h2 class="text-3xl font-bold mb-2 text-gray-900 dark:text-white">Where are you headed?</h2>
+      <p class="text-gray-500 dark:text-gray-400 mb-6">Type a country or city to get a quick travel brief.</p>
+      <form id="search-form" role="search" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto" onsubmit="return false;">
+        <label for="search-input" class="sr-only">Search for a country or city</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="e.g. Japan, France, Cairo…"
+          autocomplete="off"
+          class="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 text-base shadow-sm"
+        />
+        <button
+          type="submit"
+          id="search-btn"
+          class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        >
+          Search
+        </button>
+      </form>
+    </section>
+
+    <!-- Loading indicator -->
+    <div id="loading" class="hidden flex justify-center items-center py-12" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span class="ml-4 text-gray-500 dark:text-gray-400">Fetching data…</span>
+    </div>
+
+    <!-- Error banner -->
+    <div
+      id="error-banner"
+      class="hidden mb-6 p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-xl text-red-700 dark:text-red-300 flex items-start gap-3"
+      role="alert"
+      aria-live="assertive"
+    >
+      <span class="text-xl mt-0.5" aria-hidden="true">⚠️</span>
+      <p id="error-message" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- Results panel -->
+    <section id="results" class="hidden" aria-label="Travel brief results">
+      <!-- Hero image will be inserted by Run 7 -->
+
+      <!-- Cards grid -->
+      <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Country Card (Run 1) -->
+        <div id="country-card-container"></div>
+        <!-- Future cards will be appended here by later runs -->
+        <div id="currency-card-container"></div>
+        <div id="weather-card-container"></div>
+        <div id="holidays-card-container"></div>
+        <div id="time-card-container"></div>
+        <div id="news-card-container"></div>
+      </div>
+    </section>
+
+    <!-- Empty state -->
+    <div id="empty-state" class="text-center py-20 text-gray-400 dark:text-gray-600" aria-hidden="false">
+      <div class="text-6xl mb-4">✈️</div>
+      <p class="text-lg font-medium">Search for a country above to begin</p>
+      <p class="text-sm mt-1">Weather · Holidays · Exchange rates · Local time · Headlines</p>
+    </div>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-xs text-gray-400 dark:text-gray-600 border-t border-gray-200 dark:border-gray-800 mt-10">
+    Powered by free APIs from
+    <a href="https://github.com/public-apis/public-apis" class="underline hover:text-indigo-500" target="_blank" rel="noopener noreferrer">public-apis</a>.
+    Built by a Claude Code scheduled agent.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
