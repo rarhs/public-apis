@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderBrief — Travel Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+    };
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; }
+    .card { @apply bg-white dark:bg-gray-800 rounded-2xl shadow-md p-5; }
+    #spinner { display: none; }
+    #spinner.active { display: flex; }
+  </style>
+</head>
+<body class="min-h-full bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+  <header class="bg-indigo-700 dark:bg-indigo-900 text-white py-6 px-4 shadow-lg">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-3xl font-bold tracking-tight mb-1">🌍 WanderBrief</h1>
+      <p class="text-indigo-200 text-sm">Your travel intelligence dashboard — powered by free APIs</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Search -->
+    <section aria-label="Destination search">
+      <form id="search-form" role="search" class="flex gap-2">
+        <label for="search-input" class="sr-only">Type a country or city</label>
+        <input
+          id="search-input"
+          type="search"
+          name="q"
+          placeholder="Type a country or city…"
+          autocomplete="off"
+          class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-3 text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:placeholder-gray-400"
+          aria-label="Country or city name"
+        />
+        <button
+          type="submit"
+          class="rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white px-6 py-3 font-semibold shadow-sm transition-colors"
+        >
+          Search
+        </button>
+      </form>
+    </section>
+
+    <!-- Spinner -->
+    <div id="spinner" class="items-center justify-center py-16" role="status" aria-live="polite">
+      <svg class="animate-spin h-10 w-10 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+      </svg>
+      <span class="ml-3 text-indigo-600 font-medium">Loading…</span>
+    </div>
+
+    <!-- Error banner -->
+    <div id="error-banner" class="hidden mt-6 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 px-5 py-4 text-red-700 dark:text-red-300" role="alert" aria-live="assertive">
+      <p id="error-message" class="font-medium"></p>
+    </div>
+
+    <!-- Results panel -->
+    <div id="results" class="mt-8 grid gap-6" aria-live="polite">
+      <!-- Cards injected here by JS -->
+    </div>
+  </main>
+
+  <footer class="mt-12 py-6 text-center text-xs text-gray-400 dark:text-gray-600">
+    Data from <a href="https://restcountries.com" class="underline hover:text-indigo-500" target="_blank" rel="noopener">REST Countries</a>,
+    <a href="https://frankfurter.app" class="underline hover:text-indigo-500" target="_blank" rel="noopener">Frankfurter</a>,
+    <a href="https://open-meteo.com" class="underline hover:text-indigo-500" target="_blank" rel="noopener">Open-Meteo</a>,
+    <a href="https://date.nager.at" class="underline hover:text-indigo-500" target="_blank" rel="noopener">Nager.Date</a> &amp;
+    <a href="https://worldtimeapi.org" class="underline hover:text-indigo-500" target="_blank" rel="noopener">WorldTimeAPI</a>.
+    No API keys required.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
